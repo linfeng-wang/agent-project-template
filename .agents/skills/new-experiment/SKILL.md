@@ -34,7 +34,7 @@ Use the run command from the Commands section of `AGENTS.md`, pointed at the
 new config:
 
 ```bash
-nohup uv run my-project --config configs/<name>.yaml \
+PYTHONUNBUFFERED=1 nohup uv run my-project --config configs/<name>.yaml \
   > logs/<name>.log 2>&1 &
 echo "PID: $!"
 ```

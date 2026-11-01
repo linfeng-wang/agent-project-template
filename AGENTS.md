@@ -71,16 +71,6 @@ Only the non-obvious parts:
 - Never commit data, model checkpoints (`*.pt`, `*.ckpt`), logs or `mlruns/`.
 <!-- TODO: add project-specific conventions (experiment tracking, naming) -->
 
-## Gotchas
-
-- Never store important data on `/mnt`: it is an ephemeral temp disk.
-  <!-- TODO: name the persistent disk to use instead -->
-- The home directory may be wiped between sessions. Anything a session needs
-  must be committed or recreated by `scripts/bootstrap.sh`.
-- Run long jobs in the background so they survive a dropped connection:
-  `nohup <command> > logs/<name>.log 2>&1 &`.
-<!-- TODO: add traps you hit (flaky tests, slow imports, GPU quirks) -->
-
 ## Workflow rules for agents
 
 - Before saying a task is done, run `uv run pytest` and `uv run ruff check .`
@@ -94,7 +84,10 @@ Only the non-obvious parts:
   - push to a remote.
 - Never print, log, paste or commit the contents of `.env` or any secret.
   Refer to variables by name only.
-- Don't run long jobs in the foreground; use the background pattern above.
+- Always launch training and evaluation runs in the background with nohup,
+  sending stdout and stderr to a log named after the run, never in the
+  foreground. Report the PID and the log path:
+  `mkdir -p logs && PYTHONUNBUFFERED=1 nohup <command> > logs/<name>.log 2>&1 &`
 - If an instruction here is wrong or out of date, say so instead of working
   around it silently.
 
