@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# uv
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets: ignore every .env file except the example
+.env
+.env.*
+!.env.example
+
+# ML outputs and data. /data/ is anchored to the repo root so a package
+# module such as src/my_project/data/ is still tracked.
+logs/
+/data/
+checkpoints/
+mlruns/
+*.ckpt
+*.pt
+
+# Agent tools: local-only files
+.codex-log/
+.claude/settings.local.json
+
+# OS and editors
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

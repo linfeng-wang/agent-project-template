@@ -1,0 +1,108 @@
+# AGENTS.md
+
+Instructions for AI coding agents working in this repository. This file is the
+single source of truth for agent instructions: keep it tool-neutral and short.
+
+<!-- Maintainer notes: block-level HTML comments like this one are for humans.
+Replace every TODO below, then delete the TODO comments. Keep this file under
+~150 lines; move rarely needed detail into docs/ and link to it. -->
+
+## Project overview
+
+<!-- TODO: 1-3 lines. What does this project do, for whom, and what is the main
+output (a model, a pipeline, a report)? -->
+TODO: one-line description of the project.
+
+## Setup
+
+```bash
+bash scripts/bootstrap.sh   # idempotent; run at the start of every session
+uv sync                     # create or refresh .venv from uv.lock
+cp .env.example .env        # first time only, then fill in real values
+```
+
+- Environment variables (names only; values live in `.env`, which is never
+  committed). Load them with `uv run --env-file .env <command>`.
+  <!-- TODO: one line per variable and what it is for -->
+  - `EXAMPLE_API_KEY`: TODO
+  - `MLFLOW_TRACKING_URI`: TODO
+- Auth: <!-- TODO: e.g. `aws sso login --profile <profile>`, `hf auth login` -->
+  none yet.
+
+## Commands
+
+```bash
+uv run my-project                       # run (TODO: real entry point)
+uv run pytest                           # all tests
+uv run pytest tests/test_smoke.py -k x  # one file / one test
+uv run ruff check .                     # lint (add --fix to autofix)
+uv run ruff format .                    # format
+uv run --with mypy mypy src             # typecheck (TODO: pin a checker)
+```
+
+## Project layout
+
+Only the non-obvious parts:
+
+- `src/my_project/`: package code (rename `my_project` when starting a project).
+- `tests/`: pytest tests; mirror the `src/` layout.
+- `configs/`: experiment configs. `configs/template.yaml` is the starting point
+  for every new run; one file per experiment, named after the experiment.
+- `scripts/`: shell helpers. `scripts/bootstrap.sh` prepares a fresh session.
+- `.agents/skills/<name>/SKILL.md`: shared agent skills. This is the canonical
+  copy; edit skills here, never through a symlinked path.
+- `logs/`, `data/`, `checkpoints/`, `mlruns/`: local outputs, all gitignored.
+<!-- TODO: add other non-obvious locations (data mounts, model registry, etc.) -->
+
+## Conventions
+
+- Use uv for everything: `uv add <pkg>`, `uv add --dev <pkg>`, `uv run <cmd>`.
+  Never `pip install`, and never edit `uv.lock` by hand.
+- Python 3.10+. Type hints on all function signatures; Google-style docstrings
+  on public functions and classes.
+- Small, focused functions with descriptive names; no single-letter names
+  except loop indices.
+- Lines up to 88 characters. Ruff formats and lints; don't hand-format.
+- No hardcoded file paths: take paths from CLI arguments or config files.
+- Set seeds (`random`, `numpy`, `torch`) at the start of every training or
+  evaluation entry point.
+- No secrets in code, configs, notebooks or logs; read them from environment
+  variables.
+- Never commit data, model checkpoints (`*.pt`, `*.ckpt`), logs or `mlruns/`.
+<!-- TODO: add project-specific conventions (experiment tracking, naming) -->
+
+## Gotchas
+
+- Never store important data on `/mnt`: it is an ephemeral temp disk.
+  <!-- TODO: name the persistent disk to use instead -->
+- The home directory may be wiped between sessions. Anything a session needs
+  must be committed or recreated by `scripts/bootstrap.sh`.
+- Run long jobs in the background so they survive a dropped connection:
+  `nohup <command> > logs/<name>.log 2>&1 &`.
+<!-- TODO: add traps you hit (flaky tests, slow imports, GPU quirks) -->
+
+## Workflow rules for agents
+
+- Before saying a task is done, run `uv run pytest` and `uv run ruff check .`
+  and report the results honestly, including failures and skipped steps.
+- Prefer the smallest diff that solves the problem. Don't refactor or reformat
+  unrelated code.
+- Ask before you:
+  - delete files or directories;
+  - add, remove or upgrade dependencies;
+  - rewrite git history (rebase, amend, reset --hard, force push);
+  - push to a remote.
+- Never print, log, paste or commit the contents of `.env` or any secret.
+  Refer to variables by name only.
+- Don't run long jobs in the foreground; use the background pattern above.
+- If an instruction here is wrong or out of date, say so instead of working
+  around it silently.
+
+## Updating these instructions
+
+- When you learn a durable fact about this project (a command, a gotcha, a
+  convention you were corrected on), propose adding it to the right section
+  of this file as a one-line bullet. Show the diff and wait for approval.
+- Don't rely on tool-specific memory for project knowledge: this file is
+  shared by every agent, every machine and every collaborator.
+- Keep it short. Delete stale lines rather than adding caveats.

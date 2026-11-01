@@ -1,0 +1,17 @@
+# Starting point for every experiment. Copy it to configs/<name>.yaml
+# (the new-experiment skill does this) and replace every CHANGE_ME.
+# TODO: replace these example keys with the project's real settings.
+
+experiment_name: CHANGE_ME
+seed: 42
+
+data:
+  path: CHANGE_ME
+
+training:
+  epochs: 10
+  batch_size: 32
+  learning_rate: 1.0e-3
+
+output:
+  checkpoint_dir: checkpoints/CHANGE_ME
