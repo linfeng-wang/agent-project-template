@@ -91,6 +91,21 @@ Only the non-obvious parts:
 - If an instruction here is wrong or out of date, say so instead of working
   around it silently.
 
+## Notion pages
+
+These rules apply to every Notion page, comment and database row you create or
+edit for this project, whatever tool you use, and override any tool default
+that says to mention people.
+
+- Never @-mention anyone: no user mentions, no `@Name` text, no person
+  mentions in comments, and no notifications sent to people.
+- Never mention anyone by name either. Describe people by role ("the
+  reviewer", "the data team") or leave them out.
+- Leave person and owner properties empty, and never assign, invite or tag
+  people, even when a template, a database default or an earlier page does.
+- If a page you are editing already mentions someone, leave that existing
+  mention as it is; don't add new ones.
+
 ## Updating these instructions
 
 - When you learn a durable fact about this project (a command, a gotcha, a
