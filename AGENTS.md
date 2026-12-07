@@ -106,6 +106,28 @@ that says to mention people.
 - If a page you are editing already mentions someone, leave that existing
   mention as it is; don't add new ones.
 
+## Writing and diagrams
+
+These rules apply to all docs, explanations, notebooks, and Notion pages you
+write or edit for this project:
+
+- **Instead of writing, create a diagram where possible.** Draw architecture,
+  data flow, branching logic, timing, or state transitions (`mermaid` in
+  Markdown/Notion, clean ASCII in plain text) before writing prose. Never
+  repeat in prose what the diagram already shows.
+- **Write 80% of the way to ASD-STE100** (Simplified Technical English) without
+  the rigid 850-word aerospace dictionary. Keep exact code symbols, domain
+  terms (defined once at first use), and natural articles ("a", "an", "the"):
+  - Short sentences, one idea each (roughly 20 words or fewer).
+  - Active voice with a clear actor ("The script reads...", not "Data is read...").
+  - One term per concept; never swap synonyms for variety.
+  - Plain verbs over noun-heavy phrasing ("checks", not "performs a check on").
+  - Short noun clusters (at most 2 to 3 stacked nouns unless it is an exact
+    symbol or domain name); unpack longer chains with prepositions.
+  - Explicit subjects instead of bare leading "This" or "It"; use lists or
+    tables for three or more parallel items.
+  - No dashes as punctuation (no em dashes or spaced hyphens) and no filler.
+
 ## Updating these instructions
 
 - When you learn a durable fact about this project (a command, a gotcha, a

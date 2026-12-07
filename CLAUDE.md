@@ -9,3 +9,7 @@ AGENTS.md so every agent sees the same instructions. -->
 - Notion: follow "Notion pages" in AGENTS.md. It overrides the Notion connector's
   guidance to use user mentions for people: never write a `user://` mention or
   `@Name` on any Notion page, comment or row, and never name or tag anyone.
+- Writing and diagrams: follow "Writing and diagrams" in AGENTS.md for all docs,
+  explanations, notebooks, and Notion pages. Override default prose habits:
+  write 80% of the way to ASD-STE100 and create a diagram instead of prose
+  where possible (including Mermaid diagrams in Notion and explanations).
