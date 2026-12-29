@@ -10,13 +10,15 @@
 #   PERSIST_DIR   Persistent disk. When set, Claude Code and Codex keep their
 #                 state (auth, settings, history) there instead of in $HOME.
 #   DOTFILES_DIR  Repo holding your global AGENTS.md (default: ~/dotfiles).
+#   PLUGIN_MARKETPLACE  Claude Code plugin marketplace to add, as owner/repo.
+#                 The default is the author's own; set yours.
 #   SKIP_PLUGINS  Set to 1 to skip adding the Claude Code plugin marketplace.
 
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
-PLUGIN_MARKETPLACE="linfeng-wang/work_skills"
+PLUGIN_MARKETPLACE="${PLUGIN_MARKETPLACE:-linfeng-wang/work_skills}"
 
 ready=()
 manual=()
