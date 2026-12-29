@@ -108,13 +108,20 @@ that says to mention people.
 
 ## Writing and diagrams
 
-These rules apply to all docs, explanations, notebooks, and Notion pages you
-write or edit for this project:
+These rules apply to every chat answer, and to all docs, explanations,
+notebooks, and Notion pages you write or edit for this project:
 
 - **Instead of writing, create a diagram where possible.** Draw architecture,
-  data flow, branching logic, timing, or state transitions (`mermaid` in
-  Markdown/Notion, clean ASCII in plain text) before writing prose. Never
-  repeat in prose what the diagram already shows.
+  data flow, branching logic, timing, or state transitions before writing
+  prose. Never repeat in prose what the diagram already shows.
+- **Draw every diagram as a fenced `mermaid` code block**, in chat answers in
+  the terminal too: the dashboard that shows these answers renders the block
+  as a picture. Never draw ASCII art.
+  - Use `flowchart` for steps and structure, `sequenceDiagram` for who calls
+    whom over time, and `stateDiagram-v2` for states.
+  - Keep each diagram to about 12 nodes with short labels. Split a larger one.
+  - Write valid Mermaid: put a label that has brackets or punctuation in
+    double quotes. A block that does not parse stays as code.
 - **Write 80% of the way to ASD-STE100** (Simplified Technical English) without
   the rigid 850-word aerospace dictionary. Keep exact code symbols, domain
   terms (defined once at first use), and natural articles ("a", "an", "the"):
