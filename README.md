@@ -41,6 +41,8 @@ flowchart LR
 | `.claude/rules/tests.md` | An example rule that Claude Code loads only when it works on `tests/`. |
 | `scripts/bootstrap.sh` | Prepares a fresh session. Safe to run again and again. |
 | `configs/template.yaml` | The starting point for every experiment config. |
+| `docs/run-instruction.md` | How an agent writes `INSTRUCTION.md` in a run's folder before launch: the rules, the layout, and which sections to keep, drop and add for training from scratch, fine-tuning, a new architecture, design, prediction and data preparation. |
+| `docs/INSTRUCTION.template.md` | The starting form: summary, decisions to check, warnings, then a numbered record with a Mermaid flowchart of the stages. |
 | `src/my_project/`, `tests/` | A minimal package with a command-line entry point and smoke tests. |
 | `pyproject.toml`, `uv.lock` | The uv project, with ruff and pytest configured. |
 | `.env.example`, `.gitignore` | Variable names only, and ignore rules for secrets, data, checkpoints and logs. |

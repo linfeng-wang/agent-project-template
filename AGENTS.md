@@ -48,6 +48,8 @@ Only the non-obvious parts:
 - `tests/`: pytest tests; mirror the `src/` layout.
 - `configs/`: experiment configs. `configs/template.yaml` is the starting point
   for every new run; one file per experiment, named after the experiment.
+- `docs/run-instruction.md`, `docs/INSTRUCTION.template.md`: how to write the
+  `INSTRUCTION.md` that every run's folder gets before launch.
 - `scripts/`: shell helpers. `scripts/bootstrap.sh` prepares a fresh session.
 - `.agents/skills/<name>/SKILL.md`: shared agent skills. This is the canonical
   copy; edit skills here, never through a symlinked path.
@@ -88,6 +90,13 @@ Only the non-obvious parts:
   sending stdout and stderr to a log named after the run, never in the
   foreground. Report the PID and the log path:
   `mkdir -p logs && PYTHONUNBUFFERED=1 nohup <command> > logs/<name>.log 2>&1 &`
+- Before you launch a run, on this machine or on a cluster, write
+  `INSTRUCTION.md` in the run's folder. Follow `docs/run-instruction.md`: start
+  from `docs/INSTRUCTION.template.md`, then keep, drop and add sections to fit
+  the kind of run. Use each stage's name in the flowchart, the job or log
+  name, and your progress reports.
+- Never edit `INSTRUCTION.md` after the run starts. Record what happened in
+  `NOTES.md` beside it. A changed plan is a new `INSTRUCTION_2.md`.
 - If an instruction here is wrong or out of date, say so instead of working
   around it silently.
 
